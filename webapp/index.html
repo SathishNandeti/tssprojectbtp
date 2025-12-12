@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>project5</title>
+
+  <!-- IMPORTANT: include sap.ui.layout here -->
+  <script id="sap-ui-bootstrap"
+    src="https://sapui5.hana.ondemand.com/resources/sap-ui-core.js"
+    data-sap-ui-theme="sap_fiori_3"
+    data-sap-ui-libs="sap.m,sap.ui.layout"
+    data-sap-ui-resourceroots='{"project5": "./"}'
+    data-sap-ui-async="true"
+    data-sap-ui-compat-version="edge">
+  </script>
+</head>
+<body class="sapUiBody" id="content" style="height:100%; margin:0">
+
+  <script>
+    sap.ui.getCore().attachInit(async function () {
+      try {
+        // create component (async) then hand instance to container (avoids deprecated factory)
+        const oComponent = await sap.ui.core.Component.create({
+          name: "project5",
+          settings: { id: "project5" }
+        });
+
+        new sap.ui.core.ComponentContainer({
+          component: oComponent,
+          height: "100%"
+        }).placeAt("content");
+
+      } catch (err) {
+        console.error("Component.create() failed:", err);
+      }
+    });
+  </script>
+
+</body>
+</html>

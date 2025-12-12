@@ -1,0 +1,216 @@
+<mvc:View
+    controllerName="project5.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core">
+
+    <Page
+        showHeader="true"
+        class="sapUiContentPadding sitePageBackground thickFont">
+
+        <!-- ================= HEADER WITH LOGO ================= -->
+        <customHeader>
+            <Bar class="headerBarFix">
+
+                <!-- LEFT : LOGO -->
+                <contentLeft>
+                    <Image src="/images/logo.png" height="100px" class="siteLogo" width="130px"/>
+                </contentLeft>
+
+                <!-- MIDDLE : TITLE centered -->
+                <contentMiddle>
+                    <HBox class="headerCenterBox" justifyContent="Center" width="100%">
+                        <Text text="PRODUCTION" class="siteHeaderTitle"/>
+                    </HBox>
+                </contentMiddle>
+
+                <!-- RIGHT : empty spacer to allow true centering -->
+                <contentRight>
+                    <HBox width="100px"></HBox>
+                </contentRight>
+
+            </Bar>
+        </customHeader>
+
+        <!-- ============= SITE ID + DATE & TIME (same row) ============= -->
+        <HBox width="100%" justifyContent="SpaceBetween" class="sapUiSmallMarginBottom">
+
+            <!-- LEFT: SITE ID -->
+            <HBox justifyContent="Start">
+                <VBox width="300px">
+                    <Label text="Site ID"/>
+                    <Input id="topName"/>
+                </VBox>
+            </HBox>
+
+            <!-- RIGHT: DATE & TIME -->
+            <HBox justifyContent="End">
+            <!-- <Label text="Site ID"/> -->
+                <!-- DATE -->
+                <DatePicker 
+                    value="2025-12-03"
+                    displayFormat="dd.MM.yyyy"
+                    valueFormat="yyyy-MM-dd"
+                    width="150px"
+                />
+
+                <!-- TIME -->
+                <HBox id="clockBox" class="clockBox sapUiTinyMarginBegin" alignItems="Center">
+            <Text id="liveClock" />
+        </HBox>
+                   
+            </HBox>
+            
+
+        </HBox>
+
+        <!-- ================= MAIN GRID (TWO COLUMN STRUCTURE LIKE YOUR SITE PAGE) ================= -->
+        <layout:Grid
+            defaultSpan="L12 M12 S12"
+            hSpacing="2"
+            vSpacing="1"
+            width="100%">
+
+            <!-- =============== LEFT COLUMN =============== -->
+            <layout:content>
+
+                <!-- ===== TOP DETAILS PANEL ===== -->
+                <Panel headerText="Top Details" class="whiteCard">
+
+                    <layout:Grid
+                        defaultSpan="L4 M6 S12"
+                        hSpacing="1"
+                        vSpacing="1">
+
+                        <VBox class="exampleDiv">
+                            <Label text="RUNNER ID"/>
+                            <Input />
+                        </VBox>
+
+                        <VBox class="exampleDiv">
+                            <Label text="CAMPAIGN NO."/>
+                            <!-- Only integers allowed: validated in controller -->
+                            <Input
+                                id="campaignInput"
+                                liveChange=".onCampaignChange"
+                                maxLength="10"
+                            />
+                        </VBox>
+
+                        <VBox class="exampleDiv">
+                            <Label text="REPAIR STATUS"/>
+                            <ComboBox id="repairStatusCombo" selectedKey="MAJOR">
+                                <core:Item key="MAJOR" text="Major"/>
+                                <core:Item key="MINOR" text="Minor"/>
+                            </ComboBox>
+                        </VBox>
+
+                        <VBox class="exampleDiv">
+                            <Label text="MINOR REPAIR STATUS"/>
+                            <Input />
+                        </VBox>
+
+                    </layout:Grid>
+
+                </Panel>
+
+                <!-- ====== PRODUCTION / EROSION LINES SECTION #1 ====== -->
+                <Panel headerText="Production / Erosion - 1" class="whiteCard" expandable="true" expanded="true">
+
+                    <layout:Grid
+                        defaultSpan="L4 M6 S12"
+                        hSpacing="1"
+                        vSpacing="1">
+
+                        <VBox class="exampleDiv">
+                            <Label text="PRODUCTION LINE-1 (EAST)"/>
+                            <Input />
+                        </VBox>
+
+                        <VBox class="exampleDiv">
+                            <Label text="ERROSION LINE-1 (EAST)"/>
+                            <Input />
+                        </VBox>
+
+                        <VBox class="exampleDiv">
+                            <Label text="PRODUCTION LINE-2 (WEST)"/>
+                            <Input />
+                        </VBox>
+
+                        <VBox class="exampleDiv">
+                            <Label text="ERROSION LINE-2 (WEST)"/>
+                            <Input />
+                        </VBox>
+
+                    </layout:Grid>
+
+                </Panel>
+
+            </layout:content>
+
+            <!-- =============== RIGHT COLUMN =============== -->
+            <layout:content>
+
+                <!-- ===== PRODUCTION / EROSION LINES SECTION #2 ===== -->
+                <Panel headerText="Production / Erosion - 2" class="whiteCard" expandable="true" expanded="true">
+
+                    <layout:Grid
+                        defaultSpan="L4 M6 S12"
+                        hSpacing="1"
+                        vSpacing="1">
+
+                        <VBox class="exampleDiv">
+                            <Label text="PRODUCTION LINE-3"/>
+                            <Input />
+                        </VBox>
+
+                        <VBox class="exampleDiv">
+                            <Label text="ERROSION LINE-3"/>
+                            <Input />
+                        </VBox>
+
+                        <VBox class="exampleDiv">
+                            <Label text="PRODUCTION LINE-4"/>
+                            <Input />
+                        </VBox>
+
+                        <VBox class="exampleDiv">
+                            <Label text="ERROSION LINE-4"/>
+                            <Input />
+                        </VBox>
+
+                    </layout:Grid>
+
+                </Panel>
+
+                <!-- ===== REMARKS PANEL ===== -->
+                <Panel headerText="Remarks" class="whiteCard" expandable="false">
+
+                    <layout:Grid defaultSpan="L12 M12 S12" width="100%">
+
+                        <HBox width="100%" alignItems="Center">
+                            <VBox width="20%">
+                                <Label text="REMARKS"/>
+                            </VBox>
+                            <VBox width="80%">
+                                <Input width="100%"/>
+                            </VBox>
+                        </HBox>
+
+                    </layout:Grid>
+
+                </Panel>
+
+            </layout:content>
+
+        </layout:Grid>
+
+        <!-- ================= FOOTER ACTION BAR ================= -->
+        <HBox justifyContent="End" class="actionBar" style="margin-top:1rem;">
+            <Button text="Save" type="Emphasized" press="onSave"/>
+        </HBox>
+
+    </Page>
+
+</mvc:View>

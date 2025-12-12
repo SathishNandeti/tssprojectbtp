@@ -1,0 +1,207 @@
+/* ================= FULL WORKING CSS FOR YOUR UI5 PAGE ================= */
+
+/* ---------- PAGE / GENERIC ---------- */
+/* Page background (requested color) */
+.sitePageBackground {
+  background: #A8F1FF !important; /* changed to requested color */
+}
+
+/* Push DATE/TIME below the header */
+.sapUiSmallMarginBottom {
+  margin-top: 30px !important;
+  margin-bottom: 20px !important;
+  /* adjust based on header height */
+}
+
+
+
+/* Increase header height */
+.headerBarFix {
+  height: 60px !important;            /* adjust the height you want */
+  min-height: 60px !important;
+  padding-top: 5px;                   /* optional, adjust spacing inside */
+  padding-bottom: 5px;
+}
+
+/* Ensure internal Bar sections stretch to the new height */
+.headerBarFix .sapMBBarLeft,
+.headerBarFix .sapMBBarMiddle,
+.headerBarFix .sapMBBarRight {
+  height: 100% !important;
+  align-items: center !important;     /* vertically center logo + title */
+}
+
+/* Make logo centered vertically even with increased height */
+.headerBarFix .siteLogo {
+  height: 50px !important;            /* adjust based on your design */
+  object-fit: contain;
+  border-radius: 40px;
+}
+
+/* Keep page title / header appearance similar */
+.siteHeaderTitle, .siteHeaderTitle + * {
+  font-weight: 700;
+  font-size: 1.4rem;
+  text-transform: uppercase;
+}
+
+/* ---------- WHITE CARD PANEL (compact card look) ---------- */
+.whiteCard {
+  background: #ffffff;
+  border: 1px solid #e6e6e6;
+  border-radius: 20px;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.03);
+  overflow: visible;
+  margin-bottom: 18px;
+  position: relative;
+}
+
+/* Remove default black/grey border of all input-like fields */
+.sapMInputBase,
+.sapMInputBaseInner,
+.sapMComboBoxBase,
+.sapMDatePicker {
+    border: none !important;
+    box-shadow: none !important;
+}
+
+
+/* Blue border ONLY when focused */
+.sapMInputBase.sapMInputFocused,
+.sapMComboBoxBase.sapMInputFocused,
+.sapMDatePicker.sapMInputFocused {
+    border: 2px solid #007BFF !important;
+    box-shadow: 0 0 4px rgba(0, 123, 255, 0.5) !important;
+    border-radius: 6px !important;
+}
+
+
+/* ----- PANEL HEADER (center text + left icon) ----- */
+/* Increased padding and min-height to fit larger title */
+.whiteCard .sapMPanelHdr {
+  background: transparent !important;
+  padding: 14px 18px !important;
+  border-bottom: 1px solid #ececec;
+  min-height: 56px !important;
+
+  display: flex !important;
+  justify-content: center !important;      /* center the header title */
+  align-items: center !important;
+  text-align: center !important;
+
+  position: relative;                      /* allow absolute arrow */
+}
+
+/* ----- HEADER TITLE styling (very bold + larger on desktop) ----- */
+.whiteCard .sapMPanelHdr .sapMPanelTitle,
+.whiteCard .sapMPanelHdr .sapMPanelHeadTitle {
+  font-weight: 900 !important;             /* strong bold */
+  text-align: center !important;
+  font-size: 2rem !important;              /* increased size for visibility */
+  color: #000 !important;                  /* darker for visibility */
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  width: 100%;                              /* ensure title stays centered */
+  padding-left: 28px;                       /* prevent overlap with arrow */
+  box-sizing: border-box;
+  line-height: 1;                           /* tighter line height for large text */
+}
+
+.clockBox {
+    border: 1px solid #ccc;         /* same as input border */
+    border-radius: 0.25rem;         /* same corner radius */
+    padding: 0.5rem 0.75rem;        /* same internal spacing */
+    background-color: white;        /* same background */
+    height: 2.5rem;                 /* same height as DatePicker */
+    min-width: 140px;               /* similar width */
+    box-sizing: border-box;
+    font-size: 1rem;
+}
+
+.clockBox:hover {
+    border-color: #0070f2;          /* UI5 input hover border color */
+}
+
+
+/* ----- EXPAND/COLLAPSE ARROW (left aligned) ----- */
+.whiteCard .sapMPanelToggle {
+  position: absolute !important;
+  left: 16px !important;                    /* fixed left position */
+  top: 50% !important;
+  transform: translateY(-50%) !important;   /* vertically center the toggle */
+  font-size: 1.25rem !important;
+  color: #2b7cff !important;                /* blue like SAP Fiori */
+  cursor: pointer;
+}
+
+/* ---------- Content area ---------- */
+.whiteCard .sapMPanelContent {
+  padding: 16px !important;
+  background: transparent;
+}
+
+.whiteCard .sapMPanelContent .sapMPanel {
+  border: none;
+}
+
+/* Labels inside card */
+.whiteCard .sapMLabel {
+  font-weight: 700;
+  color: #6b6b6b;
+  margin-bottom: 8px;
+  display: block;
+}
+
+/* VBox cell spacing */
+.whiteCard .exampleDiv {
+  padding: 6px 8px;
+}
+
+/* Input italic placeholder style */
+.whiteCard .sapMInputBaseInner {
+  font-style: italic;
+}
+
+/* Thin separation between stacked cards */
+.whiteCard + .whiteCard {
+  margin-top: 10px;
+}
+
+/* ACTION BAR spacing */
+.actionBar {
+  margin-top: 1rem;
+}
+
+/* ------- Responsive tweaks ------- */
+@media (max-width: 900px) {
+  /* Slightly reduce panel title size on medium screens */
+  .whiteCard .sapMPanelHdr { padding: 12px 14px !important; min-height: 52px !important; }
+  .whiteCard .sapMPanelHdr .sapMPanelTitle { font-size: 1.6rem !important; padding-left: 22px; }
+  .whiteCard .sapMPanelToggle { font-size: 1.1rem !important; left: 14px !important; }
+}
+
+@media (max-width: 600px) {
+  /* Mobile adjustments */
+  .whiteCard .sapMPanelHdr { padding: 10px 12px !important; min-height: 48px !important; }
+  .whiteCard .sapMPanelHdr .sapMPanelTitle { font-size: 1.1rem !important; padding-left: 18px; }
+  .whiteCard .sapMPanelContent { padding: 12px !important; }
+  .siteHeaderTitle { font-size: 1.1rem !important; }
+  .headerBarFix { height: auto !important; min-height: 48px !important; padding: 6px 8px !important; }
+}
+
+/* Optional small visual polish: make inputs full width inside .exampleDiv when needed */
+/* .whiteCard .exampleDiv .sapMInputBase, 
+.whiteCard .exampleDiv input, 
+.whiteCard .exampleDiv .sapMInput {
+  width: 100% !important;
+  box-sizing: border-box;
+} */
+ 
+.whiteCard .sapMPanelHdr {
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+.whiteCard:hover {
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2) !important;
+    transition: 0.25s ease-in-out;
+}
